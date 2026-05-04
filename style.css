@@ -1,0 +1,662 @@
+/* =========================================
+   ベーススタイル
+========================================= */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+    color: #333;
+    background-color: #f5f5f5; /* ブログらしい少しグレーの背景 */
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.site-wrapper {
+    width: 100%;
+}
+
+/* =========================================
+   追従ヘッダー＆検索ボックス（コーポレート流用）
+========================================= */
+.site-header {
+    background-color: #f5f5f5;
+    padding: 15px 20px;
+    border-bottom: 2px solid #333;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-title {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #333;
+    white-space: nowrap;
+}
+
+.header-nav {
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 20px;
+    font-weight: bold;
+}
+
+.nav-home {
+    white-space: nowrap;
+}
+
+.header-search {
+    display: flex;
+    width: 250px;
+}
+
+.header-search input {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #333;
+    border-right: none;
+    border-radius: 4px 0 0 4px;
+    outline: none;
+    font-size: 14px;
+}
+
+.header-search button {
+    padding: 8px 15px;
+    background-color: #333;
+    color: #fff;
+    border: 1px solid #333;
+    border-radius: 0 4px 4px 0;
+    cursor: pointer;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.header-search button:hover {
+    background-color: #555;
+}
+
+/* =========================================
+   ブログレイアウト（左サイドバー型・2カラム）
+========================================= */
+.blog-container {
+    max-width: 1400px; /* メインを中央にするため最大幅を広げる */
+    margin: 40px auto;
+    padding: 0 20px;
+    display: flex;
+    gap: 40px;
+    align-items: flex-start; /* 高さが不揃いでも上揃えに */
+    justify-content: center; /* 中央に寄せる */
+}
+
+/* 広い画面でメインコンテンツを完璧に中央に配置するためのダミー（右側の余白） */
+@media (min-width: 1200px) {
+    .blog-container::after {
+        content: "";
+        width: 280px; /* 左サイドバーと同じ幅の透明な箱 */
+        flex-shrink: 0;
+        display: block;
+    }
+}
+
+/* =========================================
+   左サイドバー
+========================================= */
+.sidebar {
+    width: 280px; /* サイドバーの固定幅 */
+    flex-shrink: 0; /* メイン領域が狭くなってもサイドバーは縮まない */
+}
+
+.sidebar-widget {
+    background-color: #fff;
+    border-radius: 8px;
+    padding: 25px 20px;
+    margin-bottom: 30px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.widget-title {
+    font-size: 1.1rem;
+    font-weight: bold;
+    margin-top: 0;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 3px solid #a8c1a3; /* セージグリーン系のアクセントカラー */
+    color: #333;
+    text-align: center;
+}
+
+.widget-list li {
+    margin-bottom: 12px;
+    border-bottom: 1px dashed #eaeaea;
+    padding-bottom: 12px;
+}
+
+.widget-list li:last-child {
+    margin-bottom: 0;
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.widget-list a {
+    color: #444;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    transition: color 0.2s, padding-left 0.2s;
+    display: block;
+}
+
+.widget-list a:hover {
+    color: #a8c1a3; /* ホバーでセージグリーンに変更 */
+    font-weight: bold;
+    padding-left: 5px; /* ホバー時に少し右に動くアニメーション */
+}
+
+/* =========================================
+   メインコンテンツ（記事一覧）
+========================================= */
+.main-content {
+    flex-grow: 1; /* 残りのスペースを全て埋める */
+    max-width: 800px; /* 広がりすぎないように制限 */
+}
+
+.article-list {
+    display: flex;
+    flex-direction: column;
+    gap: 30px; /* 記事カード間の余白 */
+}
+
+.article-card {
+    background-color: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+    transition: transform 0.3s, box-shadow 0.3s;
+    position: relative; /* リンクをカード全体に広げるための基準点 */
+}
+
+.article-card:hover {
+    transform: translateY(-5px); /* ホバーで少し浮き上がる */
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+.article-thumb {
+    width: 280px; /* サムネイルの固定幅 */
+    flex-shrink: 0;
+}
+
+.article-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* 画像の縦横比を維持して切り抜き表示 */
+    display: block;
+}
+
+.article-body {
+    padding: 30px 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.article-date {
+    font-size: 0.85rem;
+    color: #888;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.article-title {
+    font-size: 1.3rem;
+    margin: 0 0 12px 0;
+    line-height: 1.5;
+}
+
+.article-title a {
+    color: #222;
+}
+
+/* リンクのクリックエリアをカード全体（画像や抜粋含む）に広げる */
+.article-title a::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1; /* 画像や他の要素より前面に出す */
+}
+
+.article-title a:hover {
+    text-decoration: underline;
+}
+
+.article-excerpt {
+    color: #666;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* =========================================
+   個別記事スタイル (.post-single)
+========================================= */
+.post-single {
+    background-color: #fff;
+    border-radius: 12px;
+    padding: 40px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+}
+
+.post-date {
+    display: inline-block;
+    font-size: 0.9rem;
+    color: #888;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+.post-title {
+    font-size: 1.8rem;
+    margin: 0 0 25px 0;
+    line-height: 1.5;
+    color: #222;
+}
+
+.post-thumb {
+    width: 100%;
+    margin-bottom: 30px;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.post-thumb img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.post-content {
+    color: #444;
+    line-height: 1.8;
+    font-size: 1.05rem;
+}
+
+.post-content h2 {
+    font-size: 1.5rem;
+    color: #333;
+    margin: 40px 0 20px 0;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #a8c1a3;
+}
+
+.post-content h3 {
+    font-size: 1.25rem;
+    color: #333;
+    margin: 30px 0 15px 0;
+    padding-left: 10px;
+    border-left: 5px solid #a8c1a3;
+}
+
+.post-content p {
+    margin: 0 0 20px 0;
+}
+
+.post-content ul {
+    margin: 0 0 20px 0;
+    padding-left: 20px;
+    list-style-type: disc;
+}
+
+.post-content li {
+    margin-bottom: 8px;
+}
+
+/* =========================================
+   フッター
+========================================= */
+.site-footer {
+    background-color: #fff;
+    text-align: center;
+    padding: 30px 0;
+    margin-top: 60px;
+    border-top: 1px solid #ddd;
+}
+.copyright-area {
+    color: #888;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* =========================================
+   レスポンシブ対応（スマホ・タブレット表示）
+========================================= */
+@media (max-width: 900px) {
+    /* 画面幅が狭い場合は、サイドバーとメインを縦に積む */
+    .blog-container {
+        flex-direction: column;
+        gap: 40px;
+    }
+    
+    /* サイドバーをメインコンテンツの下に移動させる */
+    .sidebar {
+        width: 100%;
+        order: 2; 
+    }
+    
+    .main-content {
+        width: 100%;
+        order: 1; 
+    }
+
+    /* 記事カードを縦並びに変更 */
+    .article-card {
+        flex-direction: column; 
+    }
+
+    .article-thumb {
+        width: 100%;
+        height: 200px;
+    }
+
+    /* 個別記事のスマホ対応 */
+    .post-single {
+        padding: 20px;
+    }
+    .post-content h2 {
+        font-size: 1.4rem;
+    }
+}
+
+/* =========================================
+   コメント欄
+========================================= */
+.comments-section {
+    margin-top: 60px;
+    padding-top: 40px;
+    border-top: 2px solid #eee;
+}
+
+.comments-title {
+    font-size: 1.4rem;
+    margin-bottom: 20px;
+    border-left: 5px solid #a8c1a3;
+    padding-left: 10px;
+}
+
+.comment-form {
+    margin-bottom: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end; /* ボタンを右寄せにする */
+}
+
+.comment-form textarea {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-family: inherit;
+    resize: vertical;
+    outline: none;
+    margin-bottom: 15px;
+}
+
+.comment-form textarea:focus {
+    border-color: #a8c1a3;
+}
+
+.btn-submit-comment {
+    background-color: #333;
+    color: #fff;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.2s;
+}
+
+.btn-submit-comment:hover {
+    background-color: #a8c1a3;
+}
+
+.comments-list {
+}
+
+.comment-item {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+}
+
+.comment-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 0.9rem;
+}
+
+.comment-author {
+    font-weight: bold;
+}
+
+.comment-date {
+    color: #888;
+}
+
+.comment-text {
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.comment-actions {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.btn-reaction {
+    background: none;
+    border: 1px solid #ddd;
+    border-radius: 20px;
+    padding: 5px 12px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: background-color 0.2s;
+}
+
+.btn-reaction:hover {
+    background-color: #f5f5f5;
+}
+
+.btn-reaction.active {
+    background-color: #e8f0e7; /* セージグリーン系の薄い背景 */
+    border-color: #a8c1a3;
+    font-weight: bold;
+}
+
+.btn-report {
+    background: none;
+    border: none;
+    color: #999;
+    font-size: 0.8rem;
+    text-decoration: underline;
+    cursor: pointer;
+    margin-left: auto; /* 右端に寄せる */
+}
+
+.btn-report:hover {
+    color: #e74c3c; /* ホバーで赤色に */
+}
+
+/* =========================================
+   返信ツリー関連
+========================================= */
+.replies-container {
+    margin-top: 15px;
+}
+
+.btn-toggle-replies {
+    background: none;
+    border: none;
+    color: #069;
+    font-size: 0.85rem;
+    font-weight: bold;
+    cursor: pointer;
+    margin-bottom: 10px;
+}
+
+.btn-toggle-replies:hover {
+    text-decoration: underline;
+}
+
+.replies-tree {
+    border-left: 2px solid #e0e0e0;
+    padding-left: 15px;
+    margin-left: 5px;
+}
+
+/* ツリー内のコメントは少し小さく、影をなくす */
+.replies-tree .comment-item {
+    background-color: #fcfcfc;
+    box-shadow: none;
+    border-bottom: 1px solid #f0f0f0;
+    margin-bottom: 15px;
+    padding: 15px;
+}
+
+.replies-tree .comment-item:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+/* 返信用の入力フォーム */
+.reply-form-wrapper {
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    background: #fafafa;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #eee;
+}
+.reply-form-wrapper textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    font-family: inherit;
+    resize: vertical;
+}
+.reply-form-actions {
+    display: flex;
+}
+.btn-submit-reply, .btn-cancel-reply {
+    padding: 6px 15px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+.btn-submit-reply {
+    background-color: #333;
+    color: #fff;
+    margin-left: 10px;
+}
+.btn-submit-reply:hover {
+    background-color: #a8c1a3;
+}
+.btn-cancel-reply {
+    background-color: #eee;
+    color: #333;
+}
+.btn-cancel-reply:hover {
+    background-color: #ddd;
+}
+
+@media (max-width: 768px) {
+    /* ヘッダーのスマホ対応 */
+    .site-header {
+        display: flex;
+        flex-direction: column;
+        padding: 15px;
+        gap: 15px;
+    }
+
+    .header-title {
+        position: static;
+        transform: none;
+        text-align: center;
+    }
+
+    .header-nav {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .header-search {
+        width: 100%;
+    }
+}
+
+/* =========================================
+   左右の広告バナー（PC用）
+========================================= */
+.side-banner {
+    position: fixed;
+    top: 150px;
+    z-index: 50;
+}
+
+.side-banner-left {
+    left: 20px;
+}
+
+.side-banner-right {
+    right: 20px;
+}
+
+.side-banner img {
+    max-width: 160px; /* バナーの最大幅 */
+    height: auto;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    border-radius: 4px;
+}
+
+/* 画面幅が1500px以下になったら（メインコンテンツと被る前に）完全に非表示にする */
+/* スマホ版（768px以下）も当然非表示になります（パターン1） */
+@media (max-width: 1500px) {
+    .side-banner {
+        display: none;
+    }
+}

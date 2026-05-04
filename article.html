@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ブログ記事 - サンプルサイト</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="site-wrapper">
+        <!-- ▼▼ 左右の広告バナー ▼▼ -->
+        <div class="side-banner side-banner-left">
+            <a href="#"><img src="https://placehold.jp/160x600.png?text=Ad+Left" alt="左側広告"></a>
+        </div>
+        <div class="side-banner side-banner-right">
+            <a href="#"><img src="https://placehold.jp/160x600.png?text=Ad+Right" alt="右側広告"></a>
+        </div>
+        <!-- ▼▼ ヘッダー ▼▼ -->
+        <header class="site-header">
+            <div class="header-title">サンプルサイト</div>
+            <nav class="header-nav">
+                <a href="index.html" class="nav-home">TOPへ戻る</a>
+                <form class="header-search" action="article.html" method="get">
+                    <input type="text" name="q" placeholder="サイト内検索..." required>
+                    <button type="submit">検索</button>
+                </form>
+            </nav>
+        </header>
+
+        <!-- ▼▼ ブログコンテナ ▼▼ -->
+        <div class="blog-container">
+            <!-- 左サイドバー -->
+            <aside class="sidebar">
+                <!-- 最新記事10件 -->
+                <div class="sidebar-widget">
+                    <h3 class="widget-title">最新記事</h3>
+                    <ul class="widget-list">
+                        <li><a href="article.html#article1">新商品のリップを徹底レビュー！</a></li>
+                        <li><a href="article.html#article2">夏の紫外線対策スキンケア手順</a></li>
+                        <li><a href="article.html#article3">毛穴の黒ずみを防ぐ洗顔のコツ</a></li>
+                        <li><a href="article.html#article4">オーガニック成分100%の秘密</a></li>
+                        <li><a href="article.html#article5">【2026年版】ベストコスメ発表</a></li>
+                        <li><a href="article.html#article6">時短メイクで朝の5分を短縮</a></li>
+                        <li><a href="article.html#article7">夜用ナイトクリームの正しい使い方</a></li>
+                        <li><a href="article.html#article8">肌荒れが気になる日の特別ケア</a></li>
+                        <li><a href="article.html#article4">マヒト工場の製造工程を大公開</a></li>
+                        <li><a href="article.html#article9">春のキャンペーン詳細情報</a></li>
+                    </ul>
+                </div>
+
+                <!-- 人気記事10件 -->
+                <div class="sidebar-widget">
+                    <h3 class="widget-title">人気記事TOP10</h3>
+                    <ul class="widget-list" id="popular-list">
+                        <!-- JSでアクセス数順に動的生成 -->
+                    </ul>
+                </div>
+            </aside>
+
+            <!-- メインコンテンツ -->
+            <main class="main-content">
+
+                <!-- 記事1：リップレビュー -->
+                <article class="post-single" data-id="article1" style="display: none;">
+                    <span class="post-date">2026.05.02</span>
+                    <h1 class="post-title">新商品のリップを徹底レビュー！発色と色持ちを検証</h1>
+                    <div class="post-thumb">
+                        <img src="1.png" alt="3色展開のリップが新登場">
+                    </div>
+                    <div class="post-content">
+                        <h2>いよいよ明日発売！新作オーガニックリップ</h2>
+                        <p>皆さんこんにちは！ついに明日、当ブランドから待望の新作「オーガニック・ティントリップ」が発売となります。<br>今回は、発売直前の全3色のカラーバリエーションを、実際にスタッフが試してみた結果を詳しくレポートします。
+                        </p>
+
+                        <h3>全3色のスウォッチと発色</h3>
+                        <p>今回のリップは、以下の3色展開です。</p>
+                        <ul>
+                            <li><strong>01 テラコッタブラウン</strong>：こなれ感を演出する、イエベ秋さんにぴったりの大人カラー。</li>
+                            <li><strong>02 ローズピンク</strong>：ブルベ夏さんの透明感をさらに引き立てる、上品なローズ。</li>
+                            <li><strong>03 クリアコーラル</strong>：どんな肌色にも馴染み、すっぴん風メイクにも使える万能色。</li>
+                        </ul>
+                        <p>実際に唇に乗せてみると、オーガニック成分由来の自然なツヤ感が生まれ、顔全体がパッと明るい印象になります。</p>
+
+                        <h3>マスクをしても落ちにくい？色持ち検証</h3>
+                        <p>今回は「ティント処方」を採用しているため、食事をしたりマスクをつけたりしても色が長持ちするのが特徴です。<br>実際に朝塗ってから、ランチを食べた後の状態をチェックしてみましたが、ほんのりと血色感が残っており、お直しも非常に簡単でした。
+                        </p>
+
+                        <p>乾燥しがちな唇をケアする「ホホバオイル」と「シアバター」をたっぷりと配合しているので、リップクリーム感覚で毎日使えます！ぜひお試しください。</p>
+                    </div>
+                </article>
+
+                <!-- 記事2：紫外線対策 -->
+                <article class="post-single" data-id="article2" style="display: none;">
+                    <span class="post-date">2026.04.28</span>
+                    <h1 class="post-title">夏の紫外線対策スキンケア手順。今から始める美白ケア</h1>
+                    <div class="post-thumb">
+                        <img src="2.png" alt="春から夏のUVダメージの恐ろしさ">
+                    </div>
+                    <div class="post-content">
+                        <h2>春から夏のUVダメージの恐ろしさ</h2>
+                        <p>「まだ夏じゃないから日焼け止めは塗らなくていいかな…」と思っていませんか？実は、春先から紫外線量（特にUV-A波）は急激に増え始めます。<br>UV-A波は肌の奥の真皮まで届き、シワやたるみの原因となるため、今からの対策が秋の肌年齢を決めると言っても過言ではありません。
+                        </p>
+
+                        <h3>日焼け止めの正しい塗り方</h3>
+                        <p>日焼け止めの効果を最大限に発揮するためには、「量」と「塗り直し」が重要です。</p>
+                        <ul>
+                            <li><strong>適量を守る</strong>：顔全体で「パール2粒分」が目安です。少なすぎると十分な効果が得られません。</li>
+                            <li><strong>重ね塗り</strong>：頬骨の高い位置や鼻の頭など、日焼けしやすい部分は重ね塗りをしましょう。</li>
+                            <li><strong>こまめな塗り直し</strong>：汗をかいたり、タオルで拭いたりした後は必ず塗り直すことが大切です。</li>
+                        </ul>
+
+                        <h3>夜のビタミンCケアでダメージをリセット</h3>
+                        <p>日中に紫外線を浴びてしまった肌は、夜のスキンケアでしっかりと鎮静・修復することが大切です。<br>当ブランドの「ビタミンC誘導体配合セラム」は、日焼けによるメラニンの生成を抑え、透明感のある肌へと導きます。化粧水の後にたっぷりとなじませてください。
+                        </p>
+                    </div>
+                </article>
+
+                <!-- 記事3：毛穴と泥パック -->
+                <article class="post-single" data-id="article3" style="display: none;">
+                    <span class="post-date">2026.04.15</span>
+                    <h1 class="post-title">毛穴の黒ずみを防ぐ洗顔のコツとおすすめの泥パック</h1>
+                    <div class="post-thumb">
+                        <img src="3.png" alt="毛穴すっきり、つるんと透明感。">
+                    </div>
+                    <div class="post-content">
+                        <h2>毛穴の黒ずみの原因とは？</h2>
+                        <p>多くの女性が抱える「毛穴の黒ずみ」の悩み。その正体は、古くなった角質と過剰に分泌された皮脂が混ざり合い、毛穴に詰まって酸化した「角栓」です。<br>これを無理に押し出そうとしたり、ゴシゴシと洗いすぎたりすると、かえって毛穴が開いて悪化する原因になります。
+                        </p>
+
+                        <h3>摩擦レスな洗顔の極意</h3>
+                        <p>毎日の洗顔で大切なのは「たっぷりの泡で、肌をこすらずに洗うこと」です。</p>
+                        <ul>
+                            <li>洗顔料は専用のネットを使って、逆さにしても落ちないくらい弾力のある泡を作ります。</li>
+                            <li>手が肌に直接触れないよう、泡のクッションを転がすように優しく洗います。</li>
+                            <li>ぬるま湯（32℃〜34℃）で、すすぎ残しがないよう丁寧に洗い流します。</li>
+                        </ul>
+
+                        <h3>週1回のスペシャルケア「泥パック」</h3>
+                        <p>普段の洗顔では落としきれない毛穴の奥の汚れには、当ブランドのベストセラー「ミネラルクレイパック」がおすすめです。<br>天然の泥成分が、毛穴の汚れを磁石のように吸着してスッキリと取り除きます。洗い上がりはワントーン明るく、もっちりとした素肌に！
+                        </p>
+                    </div>
+                </article>
+
+                <!-- 記事4：オーガニック成分と工場 -->
+                <article class="post-single" data-id="article4" style="display: none;">
+                    <span class="post-date">2026.04.02</span>
+                    <h1 class="post-title">オーガニック成分100%の秘密。マヒト工場のこだわり</h1>
+                    <div class="post-thumb">
+                        <img src="4.png" alt="「本物のオーガニック」への飽くなき追求">
+                    </div>
+                    <div class="post-content">
+                        <h2>「本物のオーガニック」への飽くなき追求</h2>
+                        <p>当ブランドの製品は、パラベン、合成香料、合成着色料、シリコンなどを一切使用せず、自然由来の成分のみで作られています。<br>それを実現しているのが、豊かな自然に囲まれた自社工場「マヒト工場」です。
+                        </p>
+
+                        <h3>契約農家から直接仕入れる無農薬ハーブ</h3>
+                        <p>化粧品のベースとなる植物エキスは、すべて厳格な基準をクリアした国内の契約農家で栽培された無農薬ハーブを使用しています。<br>収穫されたハーブは、その日のうちにマヒト工場へ運ばれ、新鮮な状態のまま丁寧にエキスが抽出されます。
+                        </p>
+
+                        <h3>徹底した品質管理と手作業の温もり</h3>
+                        <p>マヒト工場では、最新の設備を導入しつつも、最終的な品質チェックは必ず熟練のスタッフの「目」と「手」で行われます。<br>「毎日肌に直接触れるものだからこそ、一切の妥協は許さない。」<br>このブランド理念のもと、今日も安全で肌に優しい製品を作り続けています。
+                        </p>
+                    </div>
+                </article>
+
+                <!-- 記事5：ベストコスメ -->
+                <article class="post-single" data-id="article5" style="display: none;">
+                    <span class="post-date">2026.03.20</span>
+                    <h1 class="post-title">【2026年版】ベストコスメ発表！愛用者の口コミまとめ</h1>
+                    <div class="post-thumb">
+                        <img src="5.png" alt="ユーザー投票で1位に選ばれました！">
+                    </div>
+                    <div class="post-content">
+                        <h2>今年最も選ばれたアイテムは？</h2>
+                        <p>お客様からのアンケート結果をもとに、今年最も愛された当ブランドのベストコスメを発表します！<br>第1位に輝いたのは、やはり不動の人気を誇る「ミネラルクレイパック」でした。口コミでも「肌がワントーン明るくなった」と絶賛の声をいただいています。
+                        </p>
+                    </div>
+                </article>
+
+                <!-- 記事6：時短メイク -->
+                <article class="post-single" data-id="article6" style="display: none;">
+                    <span class="post-date">2026.03.15</span>
+                    <h1 class="post-title">時短メイクで朝の5分を短縮！忙しい女性の味方</h1>
+                    <div class="post-thumb">
+                        <img src="6.png" alt="忙しい女性の味方 オーガニックBBクリーム">
+                    </div>
+                    <div class="post-content">
+                        <h2>1本で完了！BBクリームの活用法</h2>
+                        <p>忙しい朝、スキンケアからベースメイクまで時間をかけるのは大変ですよね。<br>当ブランドの「オーガニックBBクリーム」は、美容液・日焼け止め・下地・ファンデーションの4役を1本でこなす優れものです。サッと塗るだけで、自然なツヤ肌が完成します。
+                        </p>
+                    </div>
+                </article>
+
+                <!-- 記事7：ナイトクリームとエイジングケア -->
+                <article class="post-single" data-id="article7" style="display: none;">
+                    <span class="post-date">2026.03.10</span>
+                    <h1 class="post-title">プロが教えるエイジングケア術。ナイトクリームの正しい使い方</h1>
+                    <div class="post-thumb">
+                        <img src="7.png" alt="ナイトクリームの正しい使い方">
+                    </div>
+                    <div class="post-content">
+                        <h2>夜のゴールデンタイムを活用</h2>
+                        <p>睡眠中は肌細胞が修復される大切な時間。この「ゴールデンタイム」に合わせてナイトクリームを使用することで、目元の小じわや冬の乾燥に負けないハリのある肌を育てることができます。<br>少量を手のひらで温めてから、顔全体を包み込むようにハンドプレスするのがポイントです。
+                        </p>
+                    </div>
+                </article>
+
+                <!-- 記事8：肌荒れ・敏感肌 -->
+                <article class="post-single" data-id="article8" style="display: none;">
+                    <span class="post-date">2026.03.05</span>
+                    <h1 class="post-title">敏感肌さん必見！肌荒れが気になる日の特別ケア</h1>
+                    <div class="post-thumb">
+                        <img src="8.png" alt="シンプルな保湿で、肌をやさしく守る。">
+                    </div>
+                    <div class="post-content">
+                        <h2>ゆらぎ肌には「引き算のスキンケア」を</h2>
+                        <p>季節の変わり目やストレスで肌が荒れてしまった時は、あれこれ塗るのをやめて「シンプルな保湿」に徹することが大切です。<br>アルコールフリーの高保湿化粧水と、肌のバリア機能を助けるセラミド配合の乳液だけで、肌を休ませてあげましょう。
+                        </p>
+                    </div>
+                </article>
+
+                <!-- 記事9：キャンペーンとギフト -->
+                <article class="post-single" data-id="article9" style="display: none;">
+                    <span class="post-date">2026.02.28</span>
+                    <h1 class="post-title">春のキャンペーン詳細情報＆オンラインストア送料無料</h1>
+                    <div class="post-thumb">
+                        <img src="9.png" alt="新生活応援キャンペーン実施中">
+                    </div>
+                    <div class="post-content">
+                        <h2>新生活応援キャンペーン実施中</h2>
+                        <p>いつもご利用ありがとうございます。本日から春の新生活応援キャンペーンがスタートしました！<br>期間中はオンラインストアの全品が「送料無料」となるほか、大切な方へのプレゼントにぴったりの「ギフト用おすすめセット」も特別価格でご用意しております。
+                        </p>
+                    </div>
+                </article>
+
+                <!-- 記事10：クレンジングの順番 -->
+                <article class="post-single" data-id="article10" style="display: none;">
+                    <span class="post-date">2026.02.15</span>
+                    <h1 class="post-title">正しいクレンジングの順番とは？美肌の基本をおさらい</h1>
+                    <div class="post-thumb">
+                        <img src="10.png" alt="厳選した自然の恵みを、肌へ。">
+                    </div>
+                    <div class="post-content">
+                        <h2>落とすケアから美肌は作られる</h2>
+                        <p>どんなに高価な美容液を使っても、メイク汚れが残っていては意味がありません。<br>クレンジングは「Tゾーン（おでこ・鼻）」→「Uゾーン（頬・あご）」→「目元・口元」の順番で優しくなじませるのが正解です。洗浄力の強い部分は素早く、デリケートな部分は最後に洗うことで肌への負担を減らせます。
+                        </p>
+                    </div>
+                </article>
+
+                <!-- ▼▼ コメント欄 ▼▼ -->
+                <section class="comments-section">
+                    <h3 class="comments-title">コメント欄</h3>
+
+                    <!-- コメント入力フォーム -->
+                    <div class="comment-form">
+                        <textarea placeholder="この記事へのコメントを入力..." rows="3"></textarea>
+                        <button type="button" class="btn-submit-comment">コメントを送信</button>
+                    </div>
+
+                    <!-- コメント一覧 -->
+                    <div class="comments-list">
+                        <!-- コメント1 -->
+                        <div class="comment-item" data-comment-id="comment-1">
+                            <div class="comment-header">
+                                <span class="comment-author">ユーザーA</span>
+                                <span class="comment-date">2026.04.20 18:05</span>
+                            </div>
+                            <p class="comment-text">すごく参考になりました！明日さっそく試してみます。</p>
+                            <div class="comment-actions">
+                                <button class="btn-reaction btn-like" data-type="like">👍 <span
+                                        class="count">12</span></button>
+                                <button class="btn-reaction btn-dislike" data-type="dislike">👎 <span
+                                        class="count">0</span></button>
+                                <button class="btn-reaction btn-reply">💬 返信</button>
+                                <button class="btn-report">違反コメント報告</button>
+                            </div>
+                            <div class="replies-container">
+                                <button class="btn-toggle-replies" style="display: none;">返信ツリーを開く</button>
+                                <div class="replies-tree" style="display: none;"></div>
+                            </div>
+                        </div>
+
+                        <!-- コメント2 -->
+                        <div class="comment-item" data-comment-id="comment-2">
+                            <div class="comment-header">
+                                <span class="comment-author">オーガニック好き</span>
+                                <span class="comment-date">2026.04.25 12:40</span>
+                            </div>
+                            <p class="comment-text">このブランドの商品は本当に肌に優しくて大好きです。これからも愛用します。</p>
+                            <div class="comment-actions">
+                                <button class="btn-reaction btn-like" data-type="like">👍 <span
+                                        class="count">8</span></button>
+                                <button class="btn-reaction btn-dislike" data-type="dislike">👎 <span
+                                        class="count">1</span></button>
+                                <button class="btn-reaction btn-reply">💬 返信</button>
+                                <button class="btn-report">違反コメント報告</button>
+                            </div>
+                            <div class="replies-container">
+                                <button class="btn-toggle-replies" style="display: none;">返信ツリーを開く</button>
+                                <div class="replies-tree" style="display: none;"></div>
+                            </div>
+                        </div>
+
+                        <!-- コメント3 -->
+                        <div class="comment-item" data-comment-id="comment-3">
+                            <div class="comment-header">
+                                <span class="comment-author">匿名希望</span>
+                                <span class="comment-date">2026.04.28 20:15</span>
+                            </div>
+                            <p class="comment-text">ちょっと値段が高いかな…でも効果はありそうですね。</p>
+                            <div class="comment-actions">
+                                <button class="btn-reaction btn-like" data-type="like">👍 <span
+                                        class="count">5</span></button>
+                                <button class="btn-reaction btn-dislike" data-type="dislike">👎 <span
+                                        class="count">2</span></button>
+                                <button class="btn-reaction btn-reply">💬 返信</button>
+                                <button class="btn-report">違反コメント報告</button>
+                            </div>
+                            <div class="replies-container">
+                                <button class="btn-toggle-replies" style="display: none;">返信ツリーを開く</button>
+                                <div class="replies-tree" style="display: none;"></div>
+                            </div>
+                        </div>
+
+                        <!-- コメント4 -->
+                        <div class="comment-item" data-comment-id="comment-4">
+                            <div class="comment-header">
+                                <span class="comment-author">みゆき</span>
+                                <span class="comment-date">2026.05.01 09:30</span>
+                            </div>
+                            <p class="comment-text">パッケージも可愛くてプレゼントにも良さそうです！</p>
+                            <div class="comment-actions">
+                                <button class="btn-reaction btn-like" data-type="like">👍 <span
+                                        class="count">15</span></button>
+                                <button class="btn-reaction btn-dislike" data-type="dislike">👎 <span
+                                        class="count">0</span></button>
+                                <button class="btn-reaction btn-reply">💬 返信</button>
+                                <button class="btn-report">違反コメント報告</button>
+                            </div>
+                            <div class="replies-container">
+                                <button class="btn-toggle-replies" style="display: none;">返信ツリーを開く</button>
+                                <div class="replies-tree" style="display: none;"></div>
+                            </div>
+                        </div>
+
+                        <!-- コメント5 -->
+                        <div class="comment-item" data-comment-id="comment-5">
+                            <div class="comment-header">
+                                <span class="comment-author">スキンケアマニア</span>
+                                <span class="comment-date">2026.05.02 14:00</span>
+                            </div>
+                            <p class="comment-text">私の肌には少し合わなかったかも。個人差がありますね。</p>
+                            <div class="comment-actions">
+                                <button class="btn-reaction btn-like" data-type="like">👍 <span
+                                        class="count">3</span></button>
+                                <button class="btn-reaction btn-dislike" data-type="dislike">👎 <span
+                                        class="count">0</span></button>
+                                <button class="btn-reaction btn-reply">💬 返信</button>
+                                <button class="btn-report">違反コメント報告</button>
+                            </div>
+                            <div class="replies-container">
+                                <button class="btn-toggle-replies" style="display: none;">返信ツリーを開く</button>
+                                <div class="replies-tree" style="display: none;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+
+        <!-- ▼▼ フッター ▼▼ -->
+        <footer class="site-footer">
+            <div class="copyright-area">
+                &copy; mahito Co.Ltd.
+            </div>
+        </footer>
+    </div>
+
+    <!-- 記事切り替え・検索用スクリプト -->
+    <script src="main.js"></script>
+</body>
+
+</html>
