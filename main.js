@@ -95,9 +95,9 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // 2. 個別記事の表示切り替え機能 (article.html 用)
+    // 2. サイドバーの自動生成 ＆ 個別記事の表示切り替え機能
 
-    // 全記事のマスターデータ（人気ランキングのため）
+    // 全記事のマスターデータ（★新記事を書いたらここを「最新順」に一番上に追加していく！）
     const ARTICLES_MASTER = [
         { id: 'article1', title: '新商品のリップを徹底レビュー！', href: 'article.html#article1' },
         { id: 'article2', title: '夏の紫外線対策スキンケア手順', href: 'article.html#article2' },
@@ -109,7 +109,24 @@ document.addEventListener('DOMContentLoaded', () => {
         { id: 'article8', title: '肌荒れが気になる日の特別ケア', href: 'article.html#article8' },
         { id: 'article9', title: '春のキャンペーン詳細情報', href: 'article.html#article9' },
         { id: 'article10', title: '正しいクレンジングの順番とは？', href: 'article.html#article10' },
+        // ※ここに11件目、12件目…とデータが溜まっていっても、サイドバーには自動で上の10件しか表示されません。
     ];
+
+    // ★追加：最新記事リストをサイドバーに自動生成する関数
+    function renderLatestList() {
+        const latestLists = document.querySelectorAll('#latest-list');
+        if (latestLists.length === 0) return;
+
+        latestLists.forEach(ul => {
+            ul.innerHTML = '';
+            // マスターデータの上から「10件だけ」を切り取って表示
+            ARTICLES_MASTER.slice(0, 10).forEach(article => {
+                const li = document.createElement('li');
+                li.innerHTML = `<a href="${article.href}">${article.title}</a>`;
+                ul.appendChild(li);
+            });
+        });
+    }
 
     // 人気記事ランキングを読み込んでサイドバーに表示する関数
     function renderPopularList() {
@@ -127,11 +144,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
         popularLists.forEach(ul => {
             ul.innerHTML = '';
+            // アクセス数順に並び替えたものから「上位10件だけ」を表示
             ranked.slice(0, 10).forEach((article, i) => {
                 const rank = i + 1;
                 const li = document.createElement('li');
 
-                // 【修正】1〜3位はメダル、4位以降は装飾なし
                 let badge = '';
                 if (rank === 1) badge = '<span style="margin-right:5px; font-size:1.2rem;">🥇</span>';
                 else if (rank === 2) badge = '<span style="margin-right:5px; font-size:1.2rem;">🥈</span>';
@@ -143,7 +160,8 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // ランキングの初期描画
+    // 最新記事と人気ランキングの初期描画を実行
+    renderLatestList();
     renderPopularList();
 
     const postSingles = document.querySelectorAll('.post-single');
@@ -399,14 +417,46 @@ document.addEventListener('DOMContentLoaded', () => {
                 const commentId = commentItem.getAttribute('data-comment-id');
                 let hashId = window.location.hash.substring(1) || 'article1';
                 const uniqueCommentId = hashId + '_' + commentId;
-                if (!window.blogDB.reports[uniqueCommentId]) window.blogDB.reports[uniqueCommentId] = { deleted: false, reports: {} };
+
+                // データベースの準備
+                if (!window.blogDB.reports[uniqueCommentId]) {
+                    window.blogDB.reports[uniqueCommentId] = { deleted: false, reports: {} };
+                }
+
+                // すでに報告済みの場合は弾く
                 if (window.blogDB.reports[uniqueCommentId].reports[fingerprint]) {
                     alert('すでに報告済みです。');
                     return;
                 }
-                window.blogDB.reports[uniqueCommentId].reports[fingerprint] = Date.now();
-                await window.saveDB();
-                alert('報告しました。');
+
+                // 今回の報告時間をミリ秒で記録
+                const now = Date.now();
+                window.blogDB.reports[uniqueCommentId].reports[fingerprint] = now;
+
+                // ▼▼ 自動削除の判定ロジック ▼▼
+                // 24時間（ミリ秒）前を計算
+                const timeLimit = now - (24 * 60 * 60 * 1000);
+                let validReportCount = 0;
+
+                // 記録されている報告のうち、24時間以内のものをカウント
+                for (const fp in window.blogDB.reports[uniqueCommentId].reports) {
+                    if (window.blogDB.reports[uniqueCommentId].reports[fp] >= timeLimit) {
+                        validReportCount++;
+                    }
+                }
+
+                // 3件以上集まっていたら削除フラグを立てて、専用アラートを出す
+                if (validReportCount >= 3) {
+                    window.blogDB.reports[uniqueCommentId].deleted = true;
+                    await window.saveDB();
+                    alert('規定の報告回数（24時間以内に3件）に達したため、このコメントを自動削除しました。ご報告ありがとうございます！');
+                } else {
+                    // まだ3件に達していなければ通常の報告アラート
+                    await window.saveDB();
+                    alert('報告しました。');
+                }
+
+                // 画面の表示を更新（deletedフラグがtrueになっていればここでスッと消えます）
                 window.updateCommentUI();
                 return;
             }

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>記事一覧 - サンプルサイト</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="site-wrapper">
+        <div class="side-banner side-banner-left">
+            <a href="#"><img src="https://placehold.jp/160x600.png?text=Ad+Left" alt="左側広告"></a>
+        </div>
+        <div class="side-banner side-banner-right">
+            <a href="#"><img src="https://placehold.jp/160x600.png?text=Ad+Right" alt="右側広告"></a>
+        </div>
+        <header class="site-header">
+            <div class="header-title">サンプルサイト</div>
+            <nav class="header-nav">
+                <a href="index.html" class="nav-home">TOPへ戻る</a>
+                <form class="header-search" action="article.html" method="get">
+                    <input type="text" name="q" placeholder="サイト内検索..." required>
+                    <button type="submit">検索</button>
+                </form>
+            </nav>
+        </header>
+
+        <div class="blog-container">
+            <aside class="sidebar">
+                <!-- 最新記事（JSで自動生成） -->
+                <div class="sidebar-widget">
+                    <h3 class="widget-title">最新記事</h3>
+                    <ul class="widget-list" id="latest-list">
+                        <!-- JSで最新10件がここに自動で入ります -->
+                    </ul>
+                </div>
+                <div class="sidebar-widget">
+                    <h3 class="widget-title">人気記事TOP10</h3>
+                    <ul class="widget-list" id="popular-list">
+                        <!-- JSで動的生成 -->
+                    </ul>
+                </div>
+            </aside>
+
+            <!-- メインコンテンツ（全件表示） -->
+            <main class="main-content">
+                <h2 style="margin-top:0; border-bottom:2px solid #a8c1a3; padding-bottom:10px; color:#333;">記事一覧</h2>
+                <div class="article-list">
+                    <!-- 記事1 -->
+                    <article class="article-card">
+                        <div class="article-thumb"><img src="1.png" alt="サムネ"></div>
+                        <div class="article-body">
+                            <span class="article-date">2026.05.02</span>
+                            <h2 class="article-title"><a href="article.html#article1">新商品のリップを徹底レビュー！発色と色持ちを検証</a></h2>
+                            <p class="article-excerpt">
+                                いよいよ明日発売！新作オーガニックリップ。全3色のカラーバリエーションを、実際にスタッフが試してみた結果を詳しくレポートします。ティント処方でマスクをしても落ちにくい！</p>
+                        </div>
+                    </article>
+                    <!-- 記事2 -->
+                    <article class="article-card">
+                        <div class="article-thumb"><img src="2.png" alt="サムネ"></div>
+                        <div class="article-body">
+                            <span class="article-date">2026.04.28</span>
+                            <h2 class="article-title"><a href="article.html#article2">夏の紫外線対策スキンケア手順。今から始める美白ケア</a></h2>
+                            <p class="article-excerpt">
+                                春先から急激に増え始める紫外線。UV-A波はシワやたるみの原因になるため、今からの対策が重要です。日焼け止めの正しい塗り方や、夜のビタミンCケアでダメージをリセットする方法を解説します。
+                            </p>
+                        </div>
+                    </article>
+                    <!-- 記事3 -->
+                    <article class="article-card">
+                        <div class="article-thumb"><img src="3.png" alt="サムネ"></div>
+                        <div class="article-body">
+                            <span class="article-date">2026.04.15</span>
+                            <h2 class="article-title"><a href="article.html#article3">毛穴の黒ずみを防ぐ洗顔のコツとおすすめの泥パック</a></h2>
+                            <p class="article-excerpt">
+                                多くの女性が抱える「毛穴の黒ずみ」の悩み。ゴシゴシ洗いすぎは逆効果です。たっぷりの泡でこすらず洗う摩擦レス洗顔の極意と、週1回のスペシャルケアに最適な天然泥パックをご紹介します。
+                            </p>
+                        </div>
+                    </article>
+                    <!-- 記事4 -->
+                    <article class="article-card">
+                        <div class="article-thumb"><img src="4.png" alt="サムネ"></div>
+                        <div class="article-body">
+                            <span class="article-date">2026.04.02</span>
+                            <h2 class="article-title"><a href="article.html#article4">オーガニック成分100%の秘密。マヒト工場のこだわり</a>
+                            </h2>
+                            <p class="article-excerpt">
+                                当ブランドの製品は自然由来の成分のみを使用し、パラベンやシリコンは一切不使用。契約農家から仕入れた無農薬ハーブを使用し、豊かな自然に囲まれた自社工場「マヒト工場」で丁寧に製造されています。
+                            </p>
+                        </div>
+                    </article>
+                    <!-- 記事5 -->
+                    <article class="article-card">
+                        <div class="article-thumb"><img src="5.png" alt="サムネ"></div>
+                        <div class="article-body">
+                            <span class="article-date">2026.03.20</span>
+                            <h2 class="article-title"><a href="article.html#article5">【2026年版】ベストコスメ発表！愛用者の口コミまとめ</a>
+                            </h2>
+                            <p class="article-excerpt">
+                                お客様からのアンケート結果をもとに、今年最も愛された当ブランドのベストコスメを発表します！第1位に輝いたのは不動の人気を誇る「ミネラルクレイパック」。肌がワントーン明るくなると絶賛の声が多数。
+                            </p>
+                        </div>
+                    </article>
+                    <!-- 記事6 -->
+                    <article class="article-card">
+                        <div class="article-thumb"><img src="6.png" alt="サムネ"></div>
+                        <div class="article-body">
+                            <span class="article-date">2026.03.15</span>
+                            <h2 class="article-title"><a href="article.html#article6">時短メイクで朝の5分を短縮！忙しい女性の味方</a></h2>
+                            <p class="article-excerpt">
+                                忙しい朝、ベースメイクに時間をかけるのは大変ですよね。当ブランドの「オーガニックBBクリーム」は、美容液・日焼け止め・下地・ファンデーションの4役を1本でこなす優れものです。
+                            </p>
+                        </div>
+                    </article>
+                    <!-- 記事7 -->
+                    <article class="article-card">
+                        <div class="article-thumb"><img src="7.png" alt="サムネ"></div>
+                        <div class="article-body">
+                            <span class="article-date">2026.03.10</span>
+                            <h2 class="article-title"><a href="article.html#article7">プロが教えるエイジングケア術。ナイトクリームの正しい使い方</a>
+                            </h2>
+                            <p class="article-excerpt">
+                                睡眠中は肌細胞が修復される大切な時間。このゴールデンタイムに合わせてナイトクリームを使用することで、ハリのある肌を育てることができます。効果を高めるハンドプレスのポイントを解説。
+                            </p>
+                        </div>
+                    </article>
+                    <!-- 記事8 -->
+                    <article class="article-card">
+                        <div class="article-thumb"><img src="8.png" alt="サムネ"></div>
+                        <div class="article-body">
+                            <span class="article-date">2026.03.05</span>
+                            <h2 class="article-title"><a href="article.html#article8">敏感肌さん必見！肌荒れが気になる日の特別ケア</a></h2>
+                            <p class="article-excerpt">
+                                季節の変わり目やストレスで肌が荒れてしまった時は、あれこれ塗るのをやめて「シンプルな保湿」に徹することが大切。アルコールフリーの化粧水とセラミド乳液で、肌を優しく休ませましょう。
+                            </p>
+                        </div>
+                    </article>
+                    <!-- 記事9 -->
+                    <article class="article-card">
+                        <div class="article-thumb"><img src="9.png" alt="サムネ"></div>
+                        <div class="article-body">
+                            <span class="article-date">2026.02.28</span>
+                            <h2 class="article-title"><a href="article.html#article9">春のキャンペーン詳細情報＆オンラインストア送料無料</a></h2>
+                            <p class="article-excerpt">
+                                いつもご利用ありがとうございます。本日から春の新生活応援キャンペーンがスタート！期間中はオンラインストア全品が送料無料となるほか、プレゼントにぴったりのギフトセットも特別価格でご用意。
+                            </p>
+                        </div>
+                    </article>
+                    <!-- 記事10 -->
+                    <article class="article-card">
+                        <div class="article-thumb"><img src="10.png" alt="サムネ"></div>
+                        <div class="article-body">
+                            <span class="article-date">2026.02.15</span>
+                            <h2 class="article-title"><a href="article.html#article10">正しいクレンジングの順番とは？美肌の基本をおさらい</a>
+                            </h2>
+                            <p class="article-excerpt">
+                                落とすケアから美肌は作られる。どんなに高価な美容液を使っても、メイク汚れが残っていては意味がありません。肌への負担を最小限に抑える、正しいクレンジングの順番と手順を徹底解説します。
+                            </p>
+                        </div>
+                    </article>
+                </div>
+            </main>
+        </div>
+
+        <footer class="site-footer">
+            <div class="copyright-area">
+                &copy; mahito Co.Ltd.
+            </div>
+        </footer>
+    </div>
+    <script src="main.js"></script>
+</body>
+
+</html>
