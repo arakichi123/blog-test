@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>タグ一覧・検索 - サンプルサイト</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="site-wrapper">
+        <!-- ▼▼ 左右の広告バナー ▼▼ -->
+        <div class="side-banner side-banner-left">
+            <a href="#"><img src="https://placehold.jp/160x600.png?text=Ad+Left" alt="左側広告"></a>
+        </div>
+        <div class="side-banner side-banner-right">
+            <a href="#"><img src="https://placehold.jp/160x600.png?text=Ad+Right" alt="右側広告"></a>
+        </div>
+        <!-- ▼▼ ヘッダー ▼▼ -->
+        <header class="site-header">
+            <div class="header-title">サンプルサイト</div>
+            <nav class="header-nav">
+                <a href="index.html" class="nav-home">TOPへ戻る</a>
+                <a href="tags.html" class="nav-tag-list">🏷️ タグ一覧</a>
+            </nav>
+        </header>
+
+        <!-- ▼▼ ブログコンテナ ▼▼ -->
+        <div class="blog-container">
+            <!-- 左サイドバー -->
+            <aside class="sidebar">
+                <div class="sidebar-widget">
+                    <h3 class="widget-title">最新記事</h3>
+                    <ul class="widget-list" id="latest-list"></ul>
+                </div>
+                <div class="sidebar-widget">
+                    <h3 class="widget-title">人気記事TOP10</h3>
+                    <ul class="widget-list" id="popular-list"></ul>
+                </div>
+            </aside>
+
+            <!-- メインコンテンツ -->
+            <main class="main-content">
+                <h2 id="page-title"
+                    style="margin-top:0; border-bottom:2px solid #a8c1a3; padding-bottom:10px; color:#333;">タグ一覧</h2>
+
+                <!-- ▼ 全てのタグがずらっと並ぶエリア ▼ -->
+                <div id="all-tags-container" class="article-tags"
+                    style="display: none; margin-top:20px; padding-top:0; border-top:none;">
+                    <!-- JSで自動生成されます -->
+                </div>
+
+                <!-- ▼ タグをクリックした時の検索結果エリア ▼ -->
+                <div id="tag-results-container" class="article-list" style="display: none; margin-top:30px;">
+                    <!-- JSで自動生成されます -->
+                </div>
+            </main>
+        </div>
+
+        <footer class="site-footer">
+            <div class="copyright-area">
+                &copy; mahito Co.Ltd.
+            </div>
+        </footer>
+    </div>
+
+    <!-- サイドバー等の共通機能を読み込み -->
+    <script src="main.js"></script>
+
+    <!-- ▼▼ ここから「タグ一覧＆検索」専用の裏側処理 ▼▼ -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 記事のマスターデータと、それぞれのタグの紐付けリスト
+            const taggedArticles = [
+                { id: 'article1', title: '新商品のリップを徹底レビュー！発色と色持ちを検証', date: '2026.05.02', thumb: '1.png', excerpt: 'いよいよ明日発売！新作オーガニックリップ。全3色のカラーバリエーションを、実際にスタッフが試してみた結果を詳しくレポートします。', tags: ['リップ', '新作', 'オーガニック'] },
+                { id: 'article2', title: '夏の紫外線対策スキンケア手順。今から始める美白ケア', date: '2026.04.28', thumb: '2.png', excerpt: '春先から急激に増え始める紫外線。UV-A波はシワやたるみの原因になるため、今からの対策が重要です。', tags: ['UVケア', '美白'] },
+                { id: 'article3', title: '毛穴の黒ずみを防ぐ洗顔のコツとおすすめの泥パック', date: '2026.04.15', thumb: '3.png', excerpt: 'ゴシゴシ洗いすぎは逆効果です。たっぷりの泡でこすらず洗う摩擦レス洗顔の極意と、週1回のスペシャルケアに最適な天然泥パック。', tags: ['毛穴ケア', '泥パック', '洗顔'] },
+                { id: 'article4', title: 'オーガニック成分100%の秘密。マヒト工場のこだわり', date: '2026.04.02', thumb: '4.png', excerpt: '自然由来の成分のみを使用し、パラベンやシリコンは一切不使用。豊かな自然に囲まれた自社工場「マヒト工場」で丁寧に製造されています。', tags: ['ブランド理念', 'オーガニック'] },
+                { id: 'article5', title: '【2026年版】ベストコスメ発表！愛用者の口コミまとめ', date: '2026.03.20', thumb: '5.png', excerpt: '今年最も愛された当ブランドのベストコスメを発表します！第1位に輝いたのは不動の人気を誇る「ミネラルクレイパック」。', tags: ['ベストコスメ', '口コミ'] },
+                { id: 'article6', title: '時短メイクで朝の5分を短縮！忙しい女性の味方', date: '2026.03.15', thumb: '6.png', excerpt: '当ブランドの「オーガニックBBクリーム」は、美容液・日焼け止め・下地・ファンデーションの4役を1本でこなす優れものです。', tags: ['時短メイク', 'BBクリーム'] },
+                { id: 'article7', title: 'プロが教えるエイジングケア術。ナイトクリームの正しい使い方', date: '2026.03.10', thumb: '7.png', excerpt: '睡眠中は肌細胞が修復される大切な時間。このゴールデンタイムに合わせてナイトクリームを使用することで、ハリのある肌を育てることができます。', tags: ['エイジングケア', 'ナイトクリーム'] },
+                { id: 'article8', title: '敏感肌さん必見！肌荒れが気になる日の特別ケア', date: '2026.03.05', thumb: '8.png', excerpt: '季節の変わり目やストレスで肌が荒れてしまった時は、シンプルな保湿に徹することが大切。', tags: ['敏感肌', '肌荒れ', '保湿'] },
+                { id: 'article9', title: '春のキャンペーン詳細情報＆オンラインストア送料無料', date: '2026.02.28', thumb: '9.png', excerpt: '本日から春の新生活応援キャンペーンがスタート！期間中はオンラインストア全品が送料無料となるほか、プレゼントにぴったりのギフトセットも特別価格でご用意。', tags: ['キャンペーン', 'ギフト'] },
+                { id: 'article10', title: '正しいクレンジングの順番とは？美肌の基本をおさらい', date: '2026.02.15', thumb: '10.png', excerpt: 'どんなに高価な美容液を使っても、メイク汚れが残っていては意味がありません。肌への負担を最小限に抑えるクレンジングの順番を解説します。', tags: ['クレンジング', 'スキンケア基礎'] }
+            ];
+
+            // URLから「今どのタグがクリックされているか」を取得
+            const urlParams = new URLSearchParams(window.location.search);
+            const currentTag = urlParams.get('tag');
+
+            const titleEl = document.getElementById('page-title');
+            const tagsContainer = document.getElementById('all-tags-container');
+            const resultsContainer = document.getElementById('tag-results-container');
+
+            if (currentTag) {
+                // ============================================
+                // URLに「?tag=〇〇」がついている場合（検索結果表示モード）
+                // ============================================
+                titleEl.innerHTML = `「<span style="color:#a8c1a3;">#${currentTag}</span>」の記事一覧`;
+                resultsContainer.style.display = 'flex';
+
+                // クリックされたタグを持っている記事だけを抽出
+                const filtered = taggedArticles.filter(a => a.tags.includes(currentTag));
+
+                if (filtered.length > 0) {
+                    let html = '';
+                    filtered.forEach(article => {
+                        html += `
+                        <article class="article-card">
+                            <div class="article-thumb"><img src="${article.thumb}" alt="サムネ"></div>
+                            <div class="article-body">
+                                <span class="article-date">${article.date}</span>
+                                <h2 class="article-title"><a href="article.html#${article.id}">${article.title}</a></h2>
+                                <p class="article-excerpt">${article.excerpt}</p>
+                            </div>
+                        </article>
+                    `;
+                    });
+                    resultsContainer.innerHTML = html;
+                } else {
+                    resultsContainer.innerHTML = '<p>該当する記事が見つかりませんでした。</p>';
+                }
+
+                // 一覧に戻るボタンを追加
+                const backBtn = document.createElement('div');
+                backBtn.style.marginTop = '30px';
+                backBtn.innerHTML = '<a href="tags.html" style="color:#333; font-weight:bold; border-bottom:2px solid #333; padding-bottom:3px; text-decoration:none;">← すべてのタグ一覧に戻る</a>';
+                resultsContainer.appendChild(backBtn);
+
+            } else {
+                // ============================================
+                // URLに何もついていない場合（タグ図鑑モード）
+                // ============================================
+                titleEl.textContent = 'タグから記事を探す';
+                tagsContainer.style.display = 'flex';
+
+                // 全記事の全タグを重複なしでかき集める
+                const allTagsSet = new Set();
+                taggedArticles.forEach(a => {
+                    a.tags.forEach(tag => allTagsSet.add(tag));
+                });
+
+                // 集めたタグをあいうえお順（アルファベット順）に並べ替えて表示
+                const sortedTags = Array.from(allTagsSet).sort();
+                let html = '';
+                sortedTags.forEach(tag => {
+                    html += `<a href="tags.html?tag=${tag}" class="tag-badge" style="font-size:1rem; padding:10px 20px;">#${tag}</a>`;
+                });
+                tagsContainer.innerHTML = html;
+            }
+        });
+    </script>
+</body>
+
+</html>

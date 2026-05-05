@@ -718,3 +718,47 @@ ul {
     color: #a8c1a3;
     border-color: #a8c1a3;
 }
+
+/* =========================================
+   タグ関連のデザイン
+========================================= */
+/* ヘッダーのタグ一覧ボタン */
+.nav-tag-list {
+    background-color: #333;
+    color: #fff !important;
+    padding: 8px 15px;
+    border-radius: 4px;
+    font-size: 0.95rem;
+    transition: background-color 0.2s;
+}
+
+.nav-tag-list:hover {
+    background-color: #a8c1a3;
+}
+
+/* 記事下のタグエリア */
+.article-tags {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px dashed #ddd;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* 個別のタグバッジ */
+.tag-badge {
+    background-color: #f0f0f0;
+    color: #555;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    transition: all 0.2s;
+}
+
+.tag-badge:hover {
+    background-color: #a8c1a3;
+    color: #fff;
+    transform: translateY(-2px);
+}

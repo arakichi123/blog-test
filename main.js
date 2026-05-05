@@ -20,82 +20,7 @@ function checkNGWords(text) {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-    // 1. サイト内検索機能
-    const searchForms = document.querySelectorAll('.header-search');
-
-    const urlParams = new URLSearchParams(window.location.search);
-    const query = urlParams.get('q');
-
-    if (query) {
-        // 検索ボックスに入力した文字を残す
-        searchForms.forEach(form => {
-            const input = form.querySelector('input');
-            if (input) input.value = query;
-        });
-
-        // コメントセクションとサイドバーを非表示（検索結果に集中させる）
-        const commentsSection = document.querySelector('.comments-section');
-        if (commentsSection) commentsSection.style.display = 'none';
-
-        const postSingles = document.querySelectorAll('.post-single');
-        if (postSingles.length > 0) {
-            let matchCount = 0;
-            const lowerQuery = query.toLowerCase();
-
-            postSingles.forEach(post => {
-                const content = post.textContent.toLowerCase();
-
-                // 記事全体（タイトル＋本文）にキーワードが含まれているか判定
-                if (content.includes(lowerQuery)) {
-                    post.style.display = 'block';
-
-                    // 【修正】検索結果は見出し（テキストリンク）のみにする
-                    const titleElement = post.querySelector('.post-title');
-                    const articleId = post.getAttribute('data-id');
-
-                    // すでにリンク化されていなければリンクにする
-                    if (titleElement && !titleElement.querySelector('a')) {
-                        const originalText = titleElement.textContent;
-                        // hrefにクエリパラメータを外したURLを指定してフル記事へ飛べるようにする
-                        titleElement.innerHTML = `<a href="article.html#${articleId}" onclick="window.location.href='article.html#${articleId}'; return false;" style="text-decoration: underline; color: #069; cursor: pointer; font-size: 1.3rem;">${originalText}</a>`;
-                    }
-
-                    // 画像、本文、日付を隠してスッキリさせる
-                    const thumb = post.querySelector('.post-thumb');
-                    const contentDiv = post.querySelector('.post-content');
-                    const dateSpan = post.querySelector('.post-date');
-                    if (thumb) thumb.style.display = 'none';
-                    if (contentDiv) contentDiv.style.display = 'none';
-                    if (dateSpan) dateSpan.style.display = 'none';
-
-                    // 検索結果用のコンパクトな余白調整
-                    post.style.padding = '15px 25px';
-                    post.style.marginBottom = '15px';
-
-                    matchCount++;
-                } else {
-                    post.style.display = 'none';
-                }
-            });
-
-            // 検索結果の件数メッセージを表示
-            const mainContent = document.querySelector('.main-content');
-            if (mainContent) {
-                const resultMsg = document.createElement('div');
-                resultMsg.style.marginBottom = '20px';
-                resultMsg.style.padding = '15px';
-                resultMsg.style.backgroundColor = '#fff';
-                resultMsg.style.borderRadius = '8px';
-                resultMsg.style.borderLeft = '5px solid #a8c1a3';
-                resultMsg.style.fontWeight = 'bold';
-                resultMsg.style.fontSize = '1.1rem';
-                resultMsg.innerHTML = `「<span style="color:#d9534f;">${query}</span>」の検索結果: ${matchCount}件`;
-                mainContent.insertBefore(resultMsg, mainContent.firstChild);
-            }
-        }
-    }
-
-    // 2. サイドバーの自動生成 ＆ 個別記事の表示切り替え機能
+    // 1. サイドバーの自動生成 ＆ 個別記事の表示切り替え機能
 
     // 全記事のマスターデータ（★新記事を書いたらここを「最新順」に一番上に追加していく！）
     const ARTICLES_MASTER = [
@@ -109,10 +34,9 @@ document.addEventListener('DOMContentLoaded', () => {
         { id: 'article8', title: '肌荒れが気になる日の特別ケア', href: 'article.html#article8' },
         { id: 'article9', title: '春のキャンペーン詳細情報', href: 'article.html#article9' },
         { id: 'article10', title: '正しいクレンジングの順番とは？', href: 'article.html#article10' },
-        // ※ここに11件目、12件目…とデータが溜まっていっても、サイドバーには自動で上の10件しか表示されません。
     ];
 
-    // ★追加：最新記事リストをサイドバーに自動生成する関数
+    // 最新記事リストをサイドバーに自動生成する関数
     function renderLatestList() {
         const latestLists = document.querySelectorAll('#latest-list');
         if (latestLists.length === 0) return;
@@ -166,8 +90,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const postSingles = document.querySelectorAll('.post-single');
 
-    // 検索モードでない場合のみ、単一記事の表示を行う
-    if (postSingles.length > 0 && !query) {
+    // 単一記事の表示を行う
+    if (postSingles.length > 0) {
         function showArticle() {
             // URLのハッシュ（#article1 など）を取得
             let hashId = window.location.hash.substring(1);
@@ -192,7 +116,6 @@ document.addEventListener('DOMContentLoaded', () => {
             // 全記事を非表示
             postSingles.forEach(article => {
                 article.style.display = 'none';
-                // 検索結果時のスタイル変更をリセット（念のため）
                 article.style.padding = '40px';
                 article.style.marginBottom = '0';
                 const thumb = article.querySelector('.post-thumb');
@@ -218,7 +141,7 @@ document.addEventListener('DOMContentLoaded', () => {
         window.addEventListener('hashchange', showArticle);
     }
 
-    // 3. 端末の固有指紋（フィンガープリント）生成機能
+    // 2. 端末の固有指紋（フィンガープリント）生成機能
     function generateFingerprint() {
         return new Promise((resolve) => {
             const components = [];
@@ -259,7 +182,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // 4 & 5. コメント機能の復旧とイベント処理
+    // 3 & 4. コメント機能の復旧とイベント処理
     generateFingerprint().then(async fingerprint => {
         const commentsListElement = document.querySelector('.comments-list');
         if (!commentsListElement) return;
@@ -534,7 +457,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // 6. メインのコメント投稿機能
+    // 5. メインのコメント投稿機能
     const submitBtn = document.querySelector('.btn-submit-comment');
     const commentTextarea = document.querySelector('.comment-form textarea');
     const commentsListElement = document.querySelector('.comments-list');
